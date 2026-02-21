@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plans tarifaires - Composant Card</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  width: 300px;
+  margin: 0;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  text-align: left;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card__title {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0 0 12px 0;
+  color: #1a1a2e;
+}
+
+.card__price {
+  font-size: 18px;
+  color: #22c55e;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+}
+
+.card__features {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 20px 0;
+}
+
+.card__features li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  color: #4b5563;
+}
+
+.card__features li:last-child {
+  border-bottom: none;
+}
+
+.card__btn {
+  background: #3b82f6;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  margin-top: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.card__btn:hover {
+  background: #2563eb;
+}
+</style>
+</head>
+<body>
+
+<div class="cards-container" id="cards-container"></div>
+
+<script>
+/**
+ * Composant Card réutilisable
+ * @param {string} title - Titre du plan
+ * @param {string} price - Prix affiché
+ * @param {string[]} features - Liste des fonctionnalités
+ * @param {string} buttonText - Texte du bouton
+ * @returns {HTMLElement} Élément DOM de la carte
+ */
+function Card(title, price, features, buttonText = 'Commencer') {
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const titleEl = document.createElement('h2');
+  titleEl.className = 'card__title';
+  titleEl.textContent = title;
+
+  const priceEl = document.createElement('p');
+  priceEl.className = 'card__price';
+  priceEl.textContent = price;
+
+  const featuresList = document.createElement('ul');
+  featuresList.className = 'card__features';
+  features.forEach(feature => {
+    const li = document.createElement('li');
+    li.textContent = feature;
+    featuresList.appendChild(li);
+  });
+
+  const btn = document.createElement('button');
+  btn.className = 'card__btn';
+  btn.textContent = buttonText;
+
+  card.appendChild(titleEl);
+  card.appendChild(priceEl);
+  card.appendChild(featuresList);
+  card.appendChild(btn);
+
+  return card;
+}
+
+// Utilisation du composant Card
+const container = document.getElementById('cards-container');
+
+const plans = [
+  {
+    title: 'Plan de base',
+    price: '9,99 $ /mois',
+    features: ['1 Go Stockage', 'Basic Support', 'Toutes les fonctionnalités principales'],
+    buttonText: 'Start Trial'
+  },
+  {
+    title: 'Plan Pro',
+    price: '19,99 $ /mois',
+    features: ['10 Go Stockage', 'Support prioritaire', 'Analytics avancés', 'API illimitée'],
+    buttonText: 'Choisir Pro'
+  },
+  {
+    title: 'Plan Entreprise',
+    price: '49,99 $ /mois',
+    features: ['Stockage illimité', 'Support 24/7', 'SLA garanti', 'Formation dédiée'],
+    buttonText: 'Nous contacter'
+  }
+];
+
+plans.forEach(plan => {
+  const card = Card(plan.title, plan.price, plan.features, plan.buttonText);
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>
+
